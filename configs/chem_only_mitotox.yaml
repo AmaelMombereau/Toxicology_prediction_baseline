@@ -1,0 +1,28 @@
+# Mitotox example: explicit train/val/test TSV files
+train_path: C:/Users/amael/Documents/Projets/toxicity_prediction/data/mitotox_example_input_train.tsv
+test_path: C:/Users/amael/Documents/Projets/toxicity_prediction/data/mitotox_example_input_test.tsv
+sep: "\t"
+
+
+# Colonnes (adapte EXACTEMENT aux en-têtes du fichier)
+smiles_col: null     # ex. "SMILES" ou "Smiles" selon ton fichier
+label_cols: ["assay_outcome"]   # 1 tâche (comme dans mitotox); ajoute d’autres noms si multi-tâches
+
+# Featurisation
+featurizer: "maccs"      # "maccs" (166 bits) ou "ecfp"
+fp_bits: 2048            # ignoré en maccs; utile si featurizer="ecfp"
+fp_radius: 2             # idem
+
+# Entraînement
+batch_size: 256
+epochs: 50
+lr: 0.0003
+weight_decay: 0.0001
+dropout: 0.2
+hidden: [1024, 512, 256]
+
+# DataLoader
+num_workers: 0           # 0 = plus simple sous Windows; mets 4 si tu veux paralléliser
+
+# Reproductibilité
+seed: 42

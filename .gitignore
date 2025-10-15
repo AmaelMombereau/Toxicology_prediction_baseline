@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pkl
+*.log
+
+# Environnements / IDE
+.venv/
+.toxicity_venv/
+.env/
+.vscode/
+.idea/
+
+# Données & sorties
+data/
+outputs/
+checkpoints/
+*.ckpt
+
+# OS
+.DS_Store
+Thumbs.db
